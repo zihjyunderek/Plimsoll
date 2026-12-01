@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --extra dev --frozen
+      - run: uv run ruff check src tests
+      - run: uv run pytest
+      - name: demo reproduces the committed tables
+        if: runner.os == 'Linux'
+        run: |
+          uv run plimsoll demo --out /tmp/demo
+          for f in backtests components limits; do diff -q /tmp/demo/$f.csv demo/output/$f.csv; done

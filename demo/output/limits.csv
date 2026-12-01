@@ -1,0 +1,3 @@
+limit,value,threshold,utilisation,status
+var_99_1d,0.012463,0.025,0.49852,within
+es_975_1d,0.013793,0.03,0.459779,within
