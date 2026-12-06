@@ -7,16 +7,16 @@ name = "plimsoll"
 version = "0.1.0"
 description = "Risk engine where every number traces to a paper and a test: VaR, ES, backtests, allocation, limits."
 readme = "README.md"
-requires-python = ">=3.12,<3.13"
+requires-python = ">=3.14"
 authors = [{ name = "Zih Jyun Huang (Derek)", email = "derek4953098@gmail.com" }]
 dependencies = [
-    "numpy==2.5.3",
-    "pandas==3.0.5",
-    "scipy==1.18.1",
+    "numpy>=2.5.3",
+    "pandas>=3.0.5",
+    "scipy>=1.18.1",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest==9.1.1", "ruff==0.14.6"]
+dev = ["pytest>=9.1.1", "ruff>=0.14.6"]
 
 [project.scripts]
 plimsoll = "plimsoll.cli:main"
@@ -30,7 +30,7 @@ addopts = "-q"
 
 [tool.ruff]
 line-length = 120
-target-version = "py312"
+target-version = "py314"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B"]

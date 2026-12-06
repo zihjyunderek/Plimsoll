@@ -8,7 +8,7 @@ Market-risk engine (VaR, ES, backtests, allocation, limits) published as Derek's
 | --- | --- |
 | Run | `uv sync --extra dev` · `uv run pytest` · `uv run ruff check src tests` · `uv run plimsoll demo` |
 | Data | Demo data are simulated in `src/plimsoll/demo.py`; `demo/output/` holds the committed demo tables; `db/data/` (local PostgreSQL volume) is gitignored |
-| Python | 3.12 only, exact versions in `pyproject.toml` / `uv.lock` |
+| Python | 3.14 via uv — `pyproject.toml` + `uv.lock` |
 | Do not touch | `docs/methodology.md` sources and the pinning tests: a formula changes only with its test and its citation |
 
 ## Gotchas
@@ -22,12 +22,14 @@ Market-risk engine (VaR, ES, backtests, allocation, limits) published as Derek's
 
 1. No silent fallbacks in numeric code: fail fast (skill 05 §5).
 2. Every new method lands with its formula and citation in `docs/methodology.md` and a test that pins it.
-3. Changes go by branch and pull request.
+3. Agents commit locally on `main`; the owner pushes; no pull requests unless asked (Derek-skills 03 §5.1).
 4. Ask Derek before deleting data, force-pushing, or publishing anything.
 
 ## Skills
 
 Derek's skills are installed platform-side and trigger on demand. Master repo: `D:\Github-2026\Derek-skills` (GitHub `zihjyunderek/Derek-skills`); skills 05, 16, 17, 18 and 21 apply most here.
+
+This file wins over Derek's skills inside this repo; the skills fill what it leaves open. Agents commit locally; the owner pushes (Derek-skills 03 §5.1).
 
 ## Decisions & state
 
