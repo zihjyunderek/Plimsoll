@@ -44,7 +44,7 @@ Plimsoll/
 ├── docs/methodology.md  # formulas, sources, pinning tests
 ├── evals/checks.md      # yes/no checks for scheduled maintenance
 ├── tests/
-├── docker-compose.yml   # local PostgreSQL (127.0.0.1 only)
+├── db/00_setup.py      # creates the database on the local PostgreSQL, applies db/migrations
 └── pyproject.toml       # Python 3.12, exact versions
 ```
 
@@ -58,9 +58,12 @@ The CSV needs a date index and a column of daily returns.
 
 ## Database
 
-```bash
-cp .env.example .env              # set the passwords
-docker compose up -d db           # PostgreSQL on 127.0.0.1:5432, schema plimsoll
+PostgreSQL 17 runs natively (no Docker); install it once with `docs/database_setup.md`.
+
+```powershell
+Copy-Item .env.example .env       # set the passwords
+uv sync --extra dev
+uv run python db/00_setup.py      # database plimsoll on localhost:5432, migrations applied
 ```
 
 Applications connect through `plimsoll_reader` (read-only) or `plimsoll_writer` (loads data, writes runs); neither can change the schema.
