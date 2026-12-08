@@ -6,7 +6,7 @@
 | --- | --- |
 | Purpose | Market-risk measurement for a multi-asset book: VaR and ES, model backtests, risk allocation, stress windows and limits |
 | Status | v0.1: estimators, backtests, component VaR, limits and a reproducible demo; database schema ready; API and web interface in phase 2 |
-| Run | `uv sync --extra dev` · `uv run pytest` · `uv run plimsoll demo` |
+| Run | `uv sync --extra dev`, `uv run pytest`, `uv run plimsoll demo` |
 | Outputs | `plimsoll demo --out demo/output` writes `backtests.csv`, `components.csv`, `limits.csv` |
 | Data | The demo is synthetic. Real books load open data (exchange and central-bank series) into PostgreSQL; no licensed vendor data is stored here |
 
@@ -19,6 +19,20 @@ Commercial risk platforms give a number; they rarely show how it was made or whe
 ## Demo
 
 `uv run plimsoll demo` backtests five methods at 99% and 97.5% on a synthetic three-asset book (GARCH(1,1) with Student-t shocks, 2,500 days, fixed seed). Unconditional methods breach too often when volatility clusters; filtered historical simulation keeps coverage: at 99% it breaches on 1.2% of 2,000 days and passes the Kupiec and Christoffersen tests.
+
+## The TAIEX, 1990-2026
+
+`uv run python examples/taiex/run.py` runs every method on the TAIEX daily close published by the Taiwan Stock Exchange (9,470 closes from 1990-01-04 to 2026-11-27; 8,969 one-day forecasts after the 500-day window). At 99%:
+
+| Method | Breaches | Rate | Kupiec p | Years in the red zone |
+| --- | --: | --: | --: | --: |
+| Historical simulation | 102 | 1.14% | 0.20 | 1 |
+| Normal | 184 | 2.05% | < 0.001 | 17 |
+| Student-t | 143 | 1.59% | < 0.001 | 9 |
+| RiskMetrics EWMA | 193 | 2.15% | < 0.001 | 5 |
+| Filtered historical simulation | 96 | 1.07% | 0.51 | 0 |
+
+Filtered historical simulation is the only method with the right breach rate and no year in the red zone; its breaches still cluster more than chance allows (Christoffersen p = 0.013, dynamic quantile p < 0.001), so it is a better model, not a finished one. `examples/taiex/output/` holds every test, the zone of each year and the breaches in five stress episodes.
 
 ## Methods
 
@@ -45,7 +59,8 @@ Plimsoll/
 ├── evals/checks.md      # yes/no checks for scheduled maintenance
 ├── tests/
 ├── db/00_setup.py      # creates the database on the local PostgreSQL, applies db/migrations
-└── pyproject.toml       # Python 3.12, exact versions
+├── examples/taiex/      # the engine on 35 years of the TAIEX (TWSE data)
+└── pyproject.toml       # Python 3.14, minimum versions; uv.lock pins them
 ```
 
 ## Backtest your own series
